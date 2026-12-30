@@ -8,6 +8,7 @@
         xmlns:dxci="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" 
         xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm" 
         xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
         x:Class="GridMVVMConditionalFormattingRules.MainWindow"
         mc:Ignorable="d" Title="MainWindow" Height="450" Width="800">
     <Window.DataContext>
@@ -66,7 +67,7 @@
         <dxg:GridColumn FieldName="Freight" IsSmart="True"/>
         <dxg:GridColumn FieldName="Quantity" IsSmart="True"/>
         <dxg:GridColumn FieldName="UnitPrice" IsSmart="True"/>
-        <dxg:GridColumn FieldName="Total" UnboundType="Decimal"
+        <dxg:GridColumn FieldName="Total" UnboundDataType="{x:Type sys:Decimal}"
                         UnboundExpression="([UnitPrice] * [Quantity] * (1 - [Discount]) - [Freight])"/>
     </dxg:GridControl>
 </Window>
